@@ -11,6 +11,7 @@ The project provides a **Tkinter GUI that allows users to enter a recipe URL, sc
 * **Selenium** – for browser automation.
 * **Tkinter** – for the graphical user interface.
 * **Requests** – for making HTTP requests to static websites.
+* **XQuartz** - for running the app with docker on MacOS
 
 ## Installation
 
@@ -135,6 +136,16 @@ Recipe Data
 ```
 
 This allows the project to demonstrate the difference between scraping content that is already present in the HTML and content that is generated or loaded dynamically.
+
+### Building in Docker
+1. Build the app in docker
+``` 
+docker build -t scraperapp .
+```
+2. Run the docker container(for macOS)
+```
+docker run --rm -it --shm-size=2g --cap-add=SYS_ADMIN -e DISPLAY="host.docker.internal:0" scraperapp  bash
+```
 
 This project is intended for educational purposes and demonstrates web scraping techniques.
 
